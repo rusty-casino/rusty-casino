@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html
+<html>
     <body>
         <h1>Login</h1>
         <br>
@@ -15,8 +15,10 @@
             <p id="helptext" style="background-color: rgb(255 0 0);"></p>
         </form>
 
+        <p>Don't have an account? <a href="/signup">Sign up</a></p>
+
         <script>
-            document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            document.getElementById("login").addEventListener("submit", async (e) => {
                 e.preventDefault();
 
                 const username = document.getElementById("username").value;
@@ -32,16 +34,18 @@
 
                 switch (response.status) {
                     case 200:
-                        sessionStorage.setItem("login_token", await response.text);
+                        sessionStorage.setItem("login_token", await response.text());
                         location.href = "/";
                         break;
                     
                     case 401:
                         document.getElementById("helptext").innerText = "Incorrect Username/Password";
+                        break;  
 
                     case 500:
                         document.getElementById("helptext").innerText = "Backend Error - Please Try Again Later";
-
+                        break;
+                    
                     default:
                         break;
                 }

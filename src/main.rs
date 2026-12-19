@@ -83,7 +83,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let out = crypto::login(&mut c2db.lock().unwrap(), username, password);
         if out.is_err() {
             eprintln!("Login Failed! {}", out.unwrap_err());
-            return Err(500); 
+            return Err(401); 
         }
         let out = out.unwrap();
         if out == "x" {

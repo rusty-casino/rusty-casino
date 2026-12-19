@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Signup</title>
+    </head>
+
+    <body>
+        <h1>Signup</h1>
+        <br>
+
+        <form id="signup" action="javascript:void(0);">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <br>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <br>
+
+            <input type="submit" value="Signup">
+            <br>
+
+            <p id="helptext" style="background-color: rgb(255 0 0);"></p>
+        </form>
+
+        <script>
+            document.getElementById("signup").addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const username = document.getElementById("username").value;
+                const password = document.getElementById("password").value;
+                const helptext = document.getElementById("helptext");
+
+                try {
+                    const response = await fetch("/api/signup", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "text/plain"
+                        },
+                        body: `${username} ${password}`
+                    });
+
+                    switch (response.status) {
+                        case 200:
+                            sessionStorage.setItem("login_token", await response.text());
+                            location.href = "/";
+                            break;
+
+                        case 401:
+                            helptext.innerText = "Signup Failed - Invalid Credentials";
+                            break;
+
+                        case 500:
+                            helptext.innerText = "Signup Failed - Server Error";
+                            break;
+
+                        default:
+                            helptext.innerText = `Unexpected Error: ${response.status}`;
+                            break;
+                    }
+                } catch (error) {
+                    helptext.innerText = "Unable to connect to the server";
+                    console.error(error);
+                }
+            });
+        </script>
+    </body>
+</html>
